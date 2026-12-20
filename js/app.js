@@ -430,12 +430,14 @@
         `<strong>${esc(rec.village_habitation)}</strong> (${rec.fluoride.toFixed(2)} mg/L)`,
         { direction: "top", offset: [0, -6] }
       );
+      const isMobile = window.innerWidth <= 640;
       marker.bindPopup(() => buildPopupHTML(rec), {
-        maxWidth: 280,
+        maxWidth: isMobile ? 225 : 275,
+        minWidth: isMobile ? 190 : 220,
         maxHeight: 360,
         autoPan: true,
-        autoPanPaddingTopLeft: L.point(54, 20),
-        autoPanPaddingBottomRight: L.point(16, 20),
+        keepInView: true,
+        autoPanPadding: L.point(12, 12),
       });
       marker.addTo(markersLayer);
       state.markersById.set(rec.id, marker);
