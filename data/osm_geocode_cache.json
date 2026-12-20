@@ -1,0 +1,625 @@
+{
+  "ajbar||bugaon": {
+    "lat": 24.968839,
+    "lon": 72.469044,
+    "osm_name": "Ajbar, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "akoli||aakoli": {
+    "lat": 25.149878,
+    "lon": 72.591467,
+    "osm_name": "Akoli, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "alasan||alasan": {
+    "lat": 25.341428,
+    "lon": 72.445049,
+    "osm_name": "Alasan, Jalor Tehsil, Jalore, Rajasthan, 343001, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "alri||alri": {
+    "lat": 24.944643,
+    "lon": 72.257917,
+    "osm_name": "Alri, Raniwara Tehsil, Jalore, Rajasthan, 343049, India",
+    "match_type": "nominatim_village",
+    "county": "Raniwara Tehsil"
+  },
+  "ambatri||chandoor": {
+    "lat": 24.941267,
+    "lon": 72.469704,
+    "osm_name": "Chandoor, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_gp",
+    "county": "Jaswantpura Tehsil"
+  },
+  "babtara||bavatara": {
+    "lat": 25.350751,
+    "lon": 72.240016,
+    "osm_name": "Babtara, Sayla Tehsil, Jalore, Rajasthan, 343022, India",
+    "match_type": "nominatim_village",
+    "county": "Sayla Tehsil"
+  },
+  "badanwari||badanwari": {
+    "lat": 25.401181,
+    "lon": 72.694902,
+    "osm_name": "Badanwari, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Ahore Tehsil"
+  },
+  "bagra||bagra": {
+    "lat": 25.197447,
+    "lon": 72.593307,
+    "osm_name": "Bagra, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "bakra||bakara": {
+    "lat": 25.252964,
+    "lon": 72.456722,
+    "osm_name": "Bakra, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "bakraroad||bakararoad": {
+    "lat": 25.214202,
+    "lon": 72.488608,
+    "osm_name": "Bakraroad, Jalor Tehsil, Jalore, Rajasthan, 343025, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "bhagalbhim||bhagalbheem": {
+    "lat": 25.018223,
+    "lon": 72.228477,
+    "osm_name": "Bhagal Bhim, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "bhagalsephta||bhagalsepta": {
+    "lat": 25.118399,
+    "lon": 72.306862,
+    "osm_name": "Bhagal Sephta, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "bharoori||bharudi": {
+    "lat": 25.01449,
+    "lon": 72.396898,
+    "osm_name": "Bharoori, Jaswantpura Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "bhetala||medauprela": {
+    "lat": 25.175738,
+    "lon": 72.707949,
+    "osm_name": "Bhetala, Jalor Tehsil, Jalore, Rajasthan, 343024, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "bhinmal||bhagalbheem": {
+    "lat": 25.072762,
+    "lon": 72.316073,
+    "osm_name": "Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "bikanwas||gajapura": {
+    "lat": 24.818251,
+    "lon": 72.487793,
+    "osm_name": "Bikanwas, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "boogaon||bugaon": {
+    "lat": 24.969194,
+    "lon": 72.497728,
+    "osm_name": "Boogaon, Jaswantpura Tehsil, Jalore, Rajasthan, 307803, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "borta||borta": {
+    "lat": 25.109811,
+    "lon": 72.354112,
+    "osm_name": "Borta, Bhinmal Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "chandna||sikwara": {
+    "lat": 25.08076,
+    "lon": 72.538862,
+    "osm_name": "Chandna, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "chandoor||chandoor": {
+    "lat": 24.941267,
+    "lon": 72.469704,
+    "osm_name": "Chandoor, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "chekla||dantlawas": {
+    "lat": 24.856943,
+    "lon": 72.368381,
+    "osm_name": "Dantlawas, Jaswantpura Tehsil, Jalore, Rajasthan, 307515, India",
+    "match_type": "nominatim_gp",
+    "county": "Jaswantpura Tehsil"
+  },
+  "choonda||chunda": {
+    "lat": 25.498718,
+    "lon": 72.889738,
+    "osm_name": "Choonda, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Ahore Tehsil"
+  },
+  "dadal||dadal": {
+    "lat": 25.205757,
+    "lon": 72.046237,
+    "osm_name": "Dadal, Sayla Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Sayla Tehsil"
+  },
+  "dangara||dangara": {
+    "lat": 25.417133,
+    "lon": 72.481377,
+    "osm_name": "Dangara, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "daspan||daspa": {
+    "lat": 25.159774,
+    "lon": 72.246609,
+    "osm_name": "Daspan, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_gp",
+    "county": "Bhinmal Tehsil"
+  },
+  "detakalan||detakalan": {
+    "lat": 25.22416,
+    "lon": 72.176657,
+    "osm_name": "Deta Kalan, Sayla Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Sayla Tehsil"
+  },
+  "dewara||raipuriya": {
+    "lat": 25.086065,
+    "lon": 72.632225,
+    "osm_name": "Dewara, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "doodsi||doodasi": {
+    "lat": 25.173757,
+    "lon": 72.623963,
+    "osm_name": "Doodsu (name:hi=डूडसी), Jalor Tehsil, Jalore, Rajasthan, India (OSM)",
+    "match_type": "nominatim_village",
+    "county": "Jalore"
+  },
+  "godan||godan": {
+    "lat": 25.374468,
+    "lon": 72.714686,
+    "osm_name": "Godan, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Ahore Tehsil"
+  },
+  "golana||kalapura": {
+    "lat": 24.83679,
+    "lon": 72.459683,
+    "osm_name": "Golana, Jaswantpura Tehsil, Jalore, Rajasthan, 307515, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "jalor||leta": {
+    "lat": 25.347601,
+    "lon": 72.626092,
+    "osm_name": "Jalore, Jalor Tehsil, Jalore, Rajasthan, 343001, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "jaswantpura||jaswantpura": {
+    "lat": 24.801968,
+    "lon": 72.460692,
+    "osm_name": "Jaswantpura, Jaswantpura Tehsil, Jalore, Rajasthan, India (OSM)",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura"
+  },
+  "jawiya||dantlawas": {
+    "lat": 24.82496,
+    "lon": 72.399344,
+    "osm_name": "Jawiya, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "jhak||punakkalla": {
+    "lat": 25.015229,
+    "lon": 72.606497,
+    "osm_name": "Jhak, Jaswantpura Tehsil, Jalore, Rajasthan, 307032, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "jogau||thobau": {
+    "lat": 24.989364,
+    "lon": 71.970534,
+    "osm_name": "Jogau, Sanchore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Sanchore Tehsil"
+  },
+  "joojani||junjani": {
+    "lat": 25.055823,
+    "lon": 72.18554,
+    "osm_name": "Joojani, Bhinmal Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "kalapura||bairath": {
+    "lat": 25.24916,
+    "lon": 72.528219,
+    "osm_name": "Kalapura, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "kalapura||kalapura": {
+    "lat": 24.830909,
+    "lon": 72.486935,
+    "osm_name": "Kalapura, Jaswantpura Tehsil, Jalore, Rajasthan, 307515, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "karloo||savidar": {
+    "lat": 24.915193,
+    "lon": 72.333287,
+    "osm_name": "Karloo, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "kharal||otwala": {
+    "lat": 25.357406,
+    "lon": 72.418678,
+    "osm_name": "Kharal, Jalor Tehsil, Jalore, Rajasthan, 343022, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "kolar||bugaon": {
+    "lat": 24.99341,
+    "lon": 72.4979,
+    "osm_name": "Kolar, Jaswantpura Tehsil, Jalore, Rajasthan, 307803, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "kora||kora": {
+    "lat": 25.173845,
+    "lon": 72.234786,
+    "osm_name": "Kora, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "kotra||pooran": {
+    "lat": 24.798578,
+    "lon": 72.281424,
+    "osm_name": "Kotra, Raniwara Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Raniwara Tehsil"
+  },
+  "kushlapura||narta": {
+    "lat": 25.087309,
+    "lon": 72.291627,
+    "osm_name": "Kushlapura, Bhinmal Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "loor||jorwara": {
+    "lat": 25.063598,
+    "lon": 72.424665,
+    "osm_name": "Loor, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "mandhar||pawli": {
+    "lat": 24.958923,
+    "lon": 72.337654,
+    "osm_name": "Mandhar, Jaswantpura Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "mandoli||mandoli": {
+    "lat": 25.04411,
+    "lon": 72.574273,
+    "osm_name": "Mandoli, Jaswantpura Tehsil, Jalore, Rajasthan, 307803, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "margaon||madgaon": {
+    "lat": 25.205834,
+    "lon": 72.468524,
+    "osm_name": "Margaon, Jalor Tehsil, Jalore, Rajasthan, 343025, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "medanichla||medauprela": {
+    "lat": 25.191467,
+    "lon": 72.774253,
+    "osm_name": "Meda Nichla, Jalor Tehsil, Jalore, Rajasthan, India (OSM)",
+    "match_type": "nominatim_village",
+    "county": "Jalore"
+  },
+  "medauparla||medauprela": {
+    "lat": 25.264025,
+    "lon": 72.760069,
+    "osm_name": "MedaUparla, Jalor Tehsil, Jalore, Rajasthan, India (OSM)",
+    "match_type": "nominatim_village",
+    "county": "Jalore"
+  },
+  "mengalwa||mengalwa": {
+    "lat": 25.298872,
+    "lon": 72.203135,
+    "osm_name": "Mengalwa, Sayla Tehsil, Jalore, Rajasthan, 343022, India",
+    "match_type": "nominatim_village",
+    "county": "Sayla Tehsil"
+  },
+  "modra||modra": {
+    "lat": 25.180865,
+    "lon": 72.43166,
+    "osm_name": "Modra, Jaswantpura Tehsil, Jalore, Rajasthan, 343028, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "munthlakaba||bharudi": {
+    "lat": 24.993935,
+    "lon": 72.388015,
+    "osm_name": "Munthla Kaba, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "nabi||deegaon": {
+    "lat": 25.1857,
+    "lon": 72.691534,
+    "osm_name": "Nabi, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "nagni||deegaon": {
+    "lat": 25.171932,
+    "lon": 72.655892,
+    "osm_name": "Nagni, Jalor Tehsil, Jalore, Rajasthan, 343024, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "narpara||noon": {
+    "lat": 25.177088,
+    "lon": 72.46744,
+    "osm_name": "Narpara, Jalor Tehsil, Jalore, Rajasthan, 343028, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "narta||narta": {
+    "lat": 25.089835,
+    "lon": 72.281134,
+    "osm_name": "Narta, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "navapurachaupawatan||kora": {
+    "lat": 25.148975,
+    "lon": 72.227983,
+    "osm_name": "Navapura Chaupawatan, Bhinmal Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "nimbawas||nimbawas": {
+    "lat": 24.996288,
+    "lon": 72.150521,
+    "osm_name": "Nimbawas, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "nimbla||nimbla": {
+    "lat": 25.553915,
+    "lon": 72.867431,
+    "osm_name": "Nimbla, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Ahore Tehsil"
+  },
+  "noon||noon": {
+    "lat": 25.162412,
+    "lon": 72.511284,
+    "osm_name": "Noon, Jalor Tehsil, Jalore, Rajasthan, 343025, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "nosra||nosra": {
+    "lat": 25.539324,
+    "lon": 72.785175,
+    "osm_name": "Nosra, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Ahore Tehsil"
+  },
+  "oon||unn": {
+    "lat": 25.340816,
+    "lon": 72.731131,
+    "osm_name": "Oon, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Ahore Tehsil"
+  },
+  "otwala||otwala": {
+    "lat": 25.346741,
+    "lon": 72.398572,
+    "osm_name": "Otwala, Jalor Tehsil, Jalore, Rajasthan, 343021, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "paharpura||pawli": {
+    "lat": 24.92465,
+    "lon": 72.345765,
+    "osm_name": "Paharpura, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "pawli||pawli": {
+    "lat": 24.935343,
+    "lon": 72.343082,
+    "osm_name": "Pawli, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "ramseen||ramseen": {
+    "lat": 25.004099,
+    "lon": 72.547013,
+    "osm_name": "Ramseen, Jaswantpura Tehsil, Jalore, Rajasthan, 307803, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "rewat||revat": {
+    "lat": 25.2655,
+    "lon": 72.559676,
+    "osm_name": "Rewat, Jalor Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "ruchiyar||sarthala": {
+    "lat": 25.125354,
+    "lon": 72.303772,
+    "osm_name": "Sarthala, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_gp",
+    "county": "Bhinmal Tehsil"
+  },
+  "sajanpura||tejakiberi": {
+    "lat": 25.389759,
+    "lon": 72.090815,
+    "osm_name": "Teja Ki Beri, Sayla Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_gp",
+    "county": "Sayla Tehsil"
+  },
+  "sankarna||sankarana": {
+    "lat": 25.359849,
+    "lon": 72.69383,
+    "osm_name": "Sankarna, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Ahore Tehsil"
+  },
+  "sankhwali||shankhwali": {
+    "lat": 25.465788,
+    "lon": 72.881584,
+    "osm_name": "Shankhwali, Ahore Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_gp",
+    "county": "Ahore Tehsil"
+  },
+  "santhoo||santhu": {
+    "lat": 25.175738,
+    "lon": 72.540922,
+    "osm_name": "Santhoo, Jalor Tehsil, Jalore, Rajasthan, 343025, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "sarat||chura": {
+    "lat": 25.187447,
+    "lon": 72.487106,
+    "osm_name": "Sarat, Jalor Tehsil, Jalore, Rajasthan, 343025, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "sariyana||fagotra": {
+    "lat": 24.998223,
+    "lon": 72.010896,
+    "osm_name": "Sariyana, Bhinmal Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "sarthala||sarthala": {
+    "lat": 25.125354,
+    "lon": 72.303772,
+    "osm_name": "Sarthala, Bhinmal Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bhinmal Tehsil"
+  },
+  "sawidar||savidar": {
+    "lat": 24.919912,
+    "lon": 72.307634,
+    "osm_name": "Sawidar, Jaswantpura Tehsil, Jalore, Rajasthan, 343049, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "seekwara||sikwara": {
+    "lat": 25.04622,
+    "lon": 72.531137,
+    "osm_name": "Seekwara, Jaswantpura Tehsil, Jalore, Rajasthan, 307803, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "serna||serna": {
+    "lat": 25.200243,
+    "lon": 72.426338,
+    "osm_name": "Serna, Jaswantpura Tehsil, Jalore, Rajasthan, 343028, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "sirana||sirana": {
+    "lat": 25.419762,
+    "lon": 72.058044,
+    "osm_name": "Sirana, Sayla Tehsil, Jalore, Rajasthan, 343022, India",
+    "match_type": "nominatim_village",
+    "county": "Sayla Tehsil"
+  },
+  "siyana||siyana": {
+    "lat": 25.141011,
+    "lon": 72.682972,
+    "osm_name": "Siyana, Jalor Tehsil, Jalore, Rajasthan, 343024, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "somta||somta": {
+    "lat": 25.045792,
+    "lon": 72.471485,
+    "osm_name": "Somta, Jaswantpura Tehsil, Jalore, Rajasthan, 307803, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "tatol||tatol": {
+    "lat": 25.1326,
+    "lon": 72.52073,
+    "osm_name": "Tatol, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "tawab||tawab": {
+    "lat": 25.042393,
+    "lon": 72.408347,
+    "osm_name": "PHC Tawab, SH31, Bharoori, Jaswantpura Tehsil, Jalore, Rajasthan, 307803, India",
+    "match_type": "nominatim_village",
+    "county": "Jaswantpura Tehsil"
+  },
+  "tejakiberi||tejakiberi": {
+    "lat": 25.389759,
+    "lon": 72.090815,
+    "osm_name": "Teja Ki Beri, Sayla Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Sayla Tehsil"
+  },
+  "thobau||thobau": {
+    "lat": 25.022734,
+    "lon": 71.970727,
+    "osm_name": "Thobau, Bagora Tehsil, Jalore, Rajasthan, 343029, India",
+    "match_type": "nominatim_village",
+    "county": "Bagora Tehsil"
+  },
+  "tura||tura": {
+    "lat": 25.273184,
+    "lon": 72.345829,
+    "osm_name": "Tura, Sayla Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_village",
+    "county": "Sayla Tehsil"
+  },
+  "ummedabad||ummedabad": {
+    "lat": 25.380223,
+    "lon": 72.441822,
+    "osm_name": "Government Hospital Ummedabad, SH16, Alasan, Jalor Tehsil, Jalore, Rajasthan, 343022, India",
+    "match_type": "nominatim_village",
+    "county": "Jalor Tehsil"
+  },
+  "warkagoga||tatol": {
+    "lat": 25.1326,
+    "lon": 72.52073,
+    "osm_name": "Tatol, Jaswantpura Tehsil, Jalore, Rajasthan, India",
+    "match_type": "nominatim_gp",
+    "county": "Jaswantpura Tehsil"
+  }
+}

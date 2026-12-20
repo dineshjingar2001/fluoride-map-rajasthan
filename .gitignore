@@ -1,0 +1,7 @@
+# Raw large government PDFs and temporary files (re-downloadable from official URLs in DATA_NOTES.md)
+data/raw/*.pdf
+data/raw/*.csv
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jalore Fluoride Water Map | जालोर फ्लोराइड जल मानचित्र (Rajasthan)</title>
+  <meta name="description" content="Open-source interactive village-level map of fluoride in drinking water for Jalore district, Rajasthan, India, based on official CGWB and JJM-WQMIS data with BIS IS 10500 limits and English/Hindi resident guidance." />
+
+  <!-- Fonts (graceful fallback to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#map-section">Skip to map</a>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.78 8.13 22 12 22C15.87 22 19 18.78 19 14.8C19 10.1 12 2.5 12 2.5Z" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <circle cx="12" cy="15" r="2.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="site-title">
+            <span class="t-en">Jalore Drinking Water Fluoride Map</span>
+            <span class="t-hi" lang="hi">जालोर पेयजल फ्लोराइड मानचित्र</span>
+          </h1>
+          <p class="site-subtitle">
+            <span class="t-en">Pilot map for Jalore district, Rajasthan &middot; Official CGWB &amp; JJM-WQMIS test results (BIS IS 10500)</span>
+            <span class="t-hi" lang="hi">जालोर जिला, राजस्थान पायलट मानचित्र &middot; आधिकारिक CGWB और JJM-WQMIS जाँच आँकड़े (BIS IS 10500)</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="#what-can-i-do" class="btn btn-subtle hide-xs">
+          <span class="t-en">What can I do?</span>
+          <span class="t-hi" lang="hi">मैं क्या करूँ?</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Interface language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Urgent Disclaimer Banner -->
+    <section class="disclaimer-bar" aria-label="Data disclaimer">
+      <div class="disclaimer-icon" aria-hidden="true">!</div>
+      <div class="disclaimer-text">
+        <p class="t-en">
+          <strong>Important notice:</strong> All values shown are from official government records (CGWB 2019–2024 and JJM-WQMIS 2024–2026) with the exact test dates listed on each point. Water quality can change over time—<strong>please get your own drinking water tested at a government lab</strong> (such as the District PHED Laboratory, Jalore).
+        </p>
+        <p class="t-hi" lang="hi">
+          <strong>महत्वपूर्ण सूचना:</strong> यहाँ दिखाए गए सभी आँकड़े आधिकारिक सरकारी स्रोतों (CGWB 2019–2024 और JJM-WQMIS 2024–2026) से लिए गए हैं और हर बिंदु पर जाँच की तारीख दी गई है। समय के साथ पानी की गुणवत्ता बदल सकती है—<strong>कृपया अपने पीने के पानी की जाँच सरकारी प्रयोगशाला</strong> (जैसे जिला PHED प्रयोगशाला, जालोर) में अवश्य करवाएँ।
+        </p>
+      </div>
+    </section>
+
+    <!-- Controls & Summary Panel -->
+    <section class="controls-card" aria-label="Search, filters, and summary">
+      <div class="controls-grid">
+        <!-- Village search with autocomplete -->
+        <div class="control-group search-group">
+          <label for="village-search">
+            <span class="t-en">Search your village / habitation</span>
+            <span class="t-hi" lang="hi">अपना गाँव / बस्ती खोजें</span>
+          </label>
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="village-search"
+              placeholder="Search village (e.g. Bhinmal)"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="search-suggestions"
+            />
+            <button type="button" id="clear-search" class="clear-btn hidden" aria-label="Clear search">&times;</button>
+            <ul id="search-suggestions" class="suggestions-list hidden" role="listbox"></ul>
+          </div>
+        </div>
+
+        <!-- Block Filter -->
+        <div class="control-group">
+          <label for="block-filter">
+            <span class="t-en">Filter by Block</span>
+            <span class="t-hi" lang="hi">ब्लॉक चुनें</span>
+          </label>
+          <select id="block-filter">
+            <option value="ALL">All Blocks (Jalore District)</option>
+          </select>
+        </div>
+
+        <!-- Source Agency Filter -->
+        <div class="control-group">
+          <label for="agency-filter">
+            <span class="t-en">Data Source</span>
+            <span class="t-hi" lang="hi">डेटा स्रोत</span>
+          </label>
+          <select id="agency-filter">
+            <option value="ALL">All Official Sources</option>
+            <option value="CGWB">CGWB (2019–2024, exact GPS)</option>
+            <option value="JJM-WQMIS">JJM-WQMIS (2024–2026, lab tests)</option>
+          </select>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="control-group control-action">
+          <button type="button" id="reset-filters" class="btn btn-outline">
+            <span class="t-en">Reset view</span>
+            <span class="t-hi" lang="hi">रीसेट करें</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BIS IS 10500 Summary Cards (clickable band filters!) -->
+      <div class="summary-section">
+        <div class="summary-header">
+          <span class="summary-title">
+            <span class="t-en">BIS IS 10500 Summary (<span id="total-count">0</span> tested villages/sites shown &middot; click a band to filter)</span>
+            <span class="t-hi" lang="hi">BIS IS 10500 सारांश (<span id="total-count-hi">0</span> जाँचे गए गाँव/स्थान &middot; फ़िल्टर करने के लिए श्रेणी पर क्लिक करें)</span>
+          </span>
+          <a href="data/jalore_fluoride.csv" download class="csv-link">
+            <span class="t-en">Download CSV &darr;</span>
+            <span class="t-hi" lang="hi">CSV डाउनलोड करें &darr;</span>
+          </a>
+        </div>
+
+        <div class="band-cards" role="group" aria-label="Filter by BIS IS 10500 fluoride band">
+          <button type="button" class="band-card band-green" data-band="green" aria-pressed="false">
+            <div class="band-top">
+              <span class="band-dot dot-green" aria-hidden="true"></span>
+              <span class="band-limit">&lt; 1.0 mg/L</span>
+            </div>
+            <div class="band-count" id="count-green">0</div>
+            <div class="band-label">
+              <span class="t-en">Acceptable</span>
+              <span class="t-hi" lang="hi">स्वीकार्य (सुरक्षित)</span>
+            </div>
+          </button>
+
+          <button type="button" class="band-card band-yellow" data-band="yellow" aria-pressed="false">
+            <div class="band-top">
+              <span class="band-dot dot-yellow" aria-hidden="true"></span>
+              <span class="band-limit">1.0 – 1.5 mg/L</span>
+            </div>
+            <div class="band-count" id="count-yellow">0</div>
+            <div class="band-label">
+              <span class="t-en">Permissible only if no alternative</span>
+              <span class="t-hi" lang="hi">विकल्प न होने पर ही अनुमेय</span>
+            </div>
+          </button>
+
+          <button type="button" class="band-card band-red" data-band="red" aria-pressed="false">
+            <div class="band-top">
+              <span class="band-dot dot-red" aria-hidden="true"></span>
+              <span class="band-limit">&gt; 1.5 mg/L</span>
+            </div>
+            <div class="band-count" id="count-red">0</div>
+            <div class="band-label">
+              <span class="t-en">Unsafe (above BIS limit)</span>
+              <span class="t-hi" lang="hi">असुरक्षित (BIS सीमा से अधिक)</span>
+            </div>
+          </button>
+        </div>
+
+        <p class="sampling-note">
+          <span class="t-en">
+            <strong>Why are most markers red?</strong> Public JJM-WQMIS reports (Format WQ6) only publish villages where laboratory tests <em>exceeded</em> 1.5 mg/L; safe (&lt; 1.0) and permissible (1.0–1.5) readings come from CGWB monitoring wells. Dashed borders mark approximate village locations geocoded from OpenStreetMap.
+          </span>
+          <span class="t-hi" lang="hi">
+            <strong>ज़्यादातर बिंदु लाल क्यों हैं?</strong> सार्वजनिक JJM-WQMIS रिपोर्ट (Format WQ6) केवल उन्हीं गाँवों को दिखाती है जहाँ फ्लोराइड 1.5 mg/L से <em>अधिक</em> पाया गया; सुरक्षित (&lt; 1.0) और अनुमेय (1.0–1.5) आँकड़े CGWB निगरानी कुओं से लिए गए हैं। टूटी (डैश) बॉर्डर वाले बिंदु OpenStreetMap से लिए गए अनुमानित गाँव स्थान दिखाते हैं।
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section id="map-section" class="map-card" aria-label="Interactive Jalore fluoride map">
+      <div id="map" role="application" aria-label="Interactive map of fluoride levels in Jalore district"></div>
+
+      <!-- Loading / Error status overlay -->
+      <div id="map-status" class="map-status" role="status">
+        Loading official Jalore fluoride data...
+      </div>
+
+      <!-- Floating Compact Legend -->
+      <div class="map-legend" aria-label="Map legend">
+        <div class="legend-title">
+          <span class="t-en">Fluoride (IS 10500)</span>
+          <span class="t-hi" lang="hi">फ्लोराइड सीमा (IS 10500)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch dot-green"></span>
+          <span>&lt; 1.0 mg/L <small class="t-en">(Acceptable)</small><small class="t-hi" lang="hi">(स्वीकार्य)</small></span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch dot-yellow"></span>
+          <span>1.0–1.5 mg/L <small class="t-en">(Permissible)</small><small class="t-hi" lang="hi">(अनुमेय)</small></span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch dot-red"></span>
+          <span>&gt; 1.5 mg/L <small class="t-en">(Unsafe)</small><small class="t-hi" lang="hi">(असुरक्षित)</small></span>
+        </div>
+        <div class="legend-divider"></div>
+        <div class="legend-item">
+          <span class="legend-swatch swatch-exact"></span>
+          <span class="t-en">Solid ring: Exact GPS (CGWB)</span>
+          <span class="t-hi" lang="hi">ठोस घेरा: सटीक GPS (CGWB)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch swatch-approx"></span>
+          <span class="t-en">Dashed ring: Approximate location</span>
+          <span class="t-hi" lang="hi">डैश घेरा: अनुमानित स्थान</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unmapped Villages Notice (populated dynamically if any matching rows lack OSM coordinates) -->
+    <section id="unmapped-card" class="unmapped-card hidden" aria-label="Villages without map coordinates">
+      <div class="unmapped-header">
+        <h2>
+          <span class="t-en">Additional Tested Villages Not Yet Plotted on Map</span>
+          <span class="t-hi" lang="hi">अन्य जाँचे गए गाँव (मानचित्र निर्देशांक उपलब्ध नहीं)</span>
+        </h2>
+        <p>
+          <span class="t-en">These official JJM-WQMIS village test results did not match a verified OpenStreetMap coordinate, so no guessed pin was placed on the map:</span>
+          <span class="t-hi" lang="hi">इन आधिकारिक JJM-WQMIS गाँवों के सटीक निर्देशांक OpenStreetMap में नहीं मिले, इसलिए मानचित्र पर अनुमानित पिन नहीं लगाया गया है:</span>
+        </p>
+      </div>
+      <div id="unmapped-list" class="unmapped-list"></div>
+    </section>
+
+    <!-- Collapsible Village Table -->
+    <section class="table-card" aria-label="Village fluoride table">
+      <details id="village-table-details">
+        <summary class="table-summary">
+          <span>
+            <span class="t-en">Browse all filtered villages as a table (<span id="table-count">0</span>)</span>
+            <span class="t-hi" lang="hi">सभी फ़िल्टर किए गए गाँवों की सूची देखें (<span id="table-count-hi">0</span>)</span>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><span class="t-en">Village / Site</span><span class="t-hi" lang="hi">गाँव / स्थान</span></th>
+                <th><span class="t-en">Block</span><span class="t-hi" lang="hi">ब्लॉक</span></th>
+                <th><span class="t-en">Fluoride (mg/L)</span><span class="t-hi" lang="hi">फ्लोराइड (mg/L)</span></th>
+                <th><span class="t-en">Source Type</span><span class="t-hi" lang="hi">स्रोत का प्रकार</span></th>
+                <th><span class="t-en">Sample Date</span><span class="t-hi" lang="hi">जाँच तारीख</span></th>
+                <th><span class="t-en">Location</span><span class="t-hi" lang="hi">स्थान सटीकता</span></th>
+                <th><span class="t-en">Source</span><span class="t-hi" lang="hi">स्रोत</span></th>
+              </tr>
+            </thead>
+            <tbody id="village-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- "What can I do?" Section in Simple English AND Hindi -->
+    <section id="what-can-i-do" class="guidance-section" aria-labelledby="guidance-heading">
+      <div class="guidance-header">
+        <div>
+          <h2 id="guidance-heading">What can I do? <span class="hi-inline" lang="hi">/ मैं क्या कर सकता हूँ?</span></h2>
+          <p class="guidance-lead">
+            Simple, evidence-based steps for residents if your village water has high fluoride. No commercial brands are recommended.
+            <span class="hi-block" lang="hi">यदि आपके गाँव के पानी में फ्लोराइड अधिक है, तो नीचे सरल और वैज्ञानिक उपाय दिए गए हैं। यहाँ किसी भी कंपनी या ब्रांड की सिफारिश नहीं की गई है।</span>
+          </p>
+        </div>
+        <div class="guidance-tabs" role="tablist" aria-label="Guidance language view">
+          <button type="button" class="gtab active" data-gview="both" role="tab" aria-selected="true">Both / दोनों</button>
+          <button type="button" class="gtab" data-gview="en" role="tab" aria-selected="false">English</button>
+          <button type="button" class="gtab" data-gview="hi" role="tab" aria-selected="false" lang="hi">हिन्दी</button>
+        </div>
+      </div>
+
+      <!-- Critical Boiling Warning Callout -->
+      <div class="boiling-alert">
+        <div class="boiling-badge" aria-hidden="true">NO BOILING</div>
+        <div class="bilingual-grid" data-view="both">
+          <div class="lang-col col-en">
+            <h3>Boiling water does NOT remove fluoride</h3>
+            <p>
+              Boiling kills germs and bacteria, <strong>not dissolved fluoride</strong>. In fact, boiling turns some of the water into steam while leaving the fluoride behind, which slightly <strong>increases</strong> the fluoride level in the remaining water. Standard cloth straining or simple charcoal/sediment filters also do not remove fluoride.
+            </p>
+          </div>
+          <div class="lang-col col-hi" lang="hi">
+            <h3>पानी उबालने से फ्लोराइड नहीं निकलता</h3>
+            <p>
+              पानी उबालने से कीटाणु मरते हैं, लेकिन <strong>पानी में घुला फ्लोराइड नहीं निकलता</strong>। बल्कि उबालने पर कुछ पानी भाप बनकर उड़ जाता है और बचे हुए पानी में फ्लोराइड की मात्रा और <strong>थोड़ी बढ़</strong> जाती है। कपड़े से छानने या साधारण कार्बन/मिट्टी वाले फिल्टर से भी फ्लोराइड दूर नहीं होता।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Test & Safe Source -->
+      <div class="guidance-cards">
+        <article class="g-card">
+          <div class="g-card-num">1</div>
+          <div class="bilingual-grid" data-view="both">
+            <div class="lang-col col-en">
+              <h3>Get your own water tested at a government lab</h3>
+              <p>
+                Fluoride levels can differ even between two handpumps or tubewells in the same village. Bring a clean bottle of your drinking water to the <strong>District PHED Water Testing Laboratory, Jalore</strong> (Bhinmal Road) or ask your Gram Panchayat about Jal Jeevan Mission Field Test Kits (FTKs).
+              </p>
+            </div>
+            <div class="lang-col col-hi" lang="hi">
+              <h3>सरकारी प्रयोगशाला में अपने पानी की जाँच करवाएँ</h3>
+              <p>
+                एक ही गाँव के दो अलग-अलग हैंडपंप या ट्यूबवेल के पानी में भी फ्लोराइड की मात्रा अलग हो सकती है। पीने के पानी का नमूना साफ बोतल में लेकर <strong>जिला PHED जल जाँच प्रयोगशाला, जालोर</strong> (भीनमाल रोड) में जाँच करवाएँ, या ग्राम पंचायत में जल जीवन मिशन की फील्ड टेस्ट किट (FTK) के बारे में पूछें।
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="g-card">
+          <div class="g-card-num">2</div>
+          <div class="bilingual-grid" data-view="both">
+            <div class="lang-col col-en">
+              <h3>Switch to a low-fluoride source for drinking &amp; cooking</h3>
+              <p>
+                If available in your village, prioritize <strong>treated surface/canal piped water</strong> (such as Narmada Canal-based supply), community purification stations, or properly stored <strong>harvested rainwater</strong> (which is naturally almost free of fluoride) for drinking and cooking—especially for children and pregnant women. High-fluoride water is still safe for bathing and washing clothes.
+              </p>
+            </div>
+            <div class="lang-col col-hi" lang="hi">
+              <h3>पीने और खाना पकाने के लिए कम फ्लोराइड वाला पानी चुनें</h3>
+              <p>
+                यदि आपके गाँव में उपलब्ध हो, तो पीने और खाना बनाने के लिए <strong>नहर या सतही जल आधारित पाइपलाइन</strong> (जैसे नर्मदा नहर परियोजना का पानी), सामुदायिक शुद्धिकरण केंद्र, या साफ तरीके से इकट्ठा किए गए <strong>वर्षा जल (टांका)</strong> को प्राथमिकता दें—खासकर बच्चों और गर्भवती महिलाओं के लिए। अधिक फ्लोराइड वाला पानी नहाने और कपड़े धोने के लिए उपयोग किया जा सकता है।
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Known Fluoride Removal Methods -->
+      <h3 class="methods-heading">
+        Known Fluoride Removal Methods <span class="hi-inline" lang="hi">/ फ्लोराइड हटाने के प्रमुख तरीके</span>
+      </h3>
+
+      <div class="methods-grid">
+        <!-- Reverse Osmosis -->
+        <article class="method-card">
+          <div class="method-tag">Membrane Filtration</div>
+          <div class="bilingual-grid single-stack" data-view="both">
+            <div class="lang-col col-en">
+              <h4>Reverse Osmosis (RO)</h4>
+              <p>
+                Pushes water through a very fine semi-permeable membrane that removes dissolved fluoride as well as high salts (TDS), which are also common in Jalore groundwater.
+              </p>
+              <ul>
+                <li><strong>Pros:</strong> Highly effective even when water is very salty (high TDS).</li>
+                <li><strong>Keep in mind:</strong> Needs electricity, regular membrane/filter servicing, and produces reject water (reuse reject water for mopping/flushing, not drinking).</li>
+              </ul>
+            </div>
+            <div class="lang-col col-hi" lang="hi">
+              <h4>रिवर्स ऑस्मोसिस (RO)</h4>
+              <p>
+                यह बहुत बारीक झिल्ली (मेम्ब्रेन) से पानी गुज़ारकर फ्लोराइड और अतिरिक्त खारेपन (TDS) दोनों को हटाता है, जो जालोर के भूजल में आम हैं।
+              </p>
+              <ul>
+                <li><strong>फायदा:</strong> बहुत खारे पानी (उच्च TDS) में भी असरदार।</li>
+                <li><strong>ध्यान दें:</strong> बिजली और समय-समय पर फिल्टर बदलने की ज़रूरत होती है; निकलने वाले बेकार पानी को पीने के बजाय सफाई/शौचालय में इस्तेमाल करें।</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Activated Alumina -->
+        <article class="method-card">
+          <div class="method-tag">Adsorption Filter</div>
+          <div class="bilingual-grid single-stack" data-view="both">
+            <div class="lang-col col-en">
+              <h4>Activated Alumina Filters</h4>
+              <p>
+                Water passes slowly through a bed of porous activated alumina granules that bind and trap fluoride ions. Used in both household domestic filters and community plants.
+              </p>
+              <ul>
+                <li><strong>Pros:</strong> Works without electricity; lower cost than RO.</li>
+                <li><strong>Keep in mind:</strong> Granules get saturated over time and must be periodically regenerated or replaced, or fluoride will pass through again. Less effective at very high alkalinity/pH.</li>
+              </ul>
+            </div>
+            <div class="lang-col col-hi" lang="hi">
+              <h4>एक्टिवेटेड एल्यूमिना फिल्टर</h4>
+              <p>
+                पानी को एक्टिवेटेड एल्यूमिना के दानों से धीरे-धीरे गुज़ारा जाता है, जो फ्लोराइड को सोख लेते हैं। इसका उपयोग घरेलू फिल्टर और सामुदायिक संयंत्रों दोनों में होता है।
+              </p>
+              <ul>
+                <li><strong>फायदा:</strong> बिना बिजली चलता है और RO से सस्ता पड़ता है।</li>
+                <li><strong>ध्यान दें:</strong> कुछ समय बाद दाने भर जाते हैं—उन्हें नियमित रूप से रीजेनरेट या बदलना ज़रूरी है, वरना फ्लोराइड पानी में वापस आने लगेगा।</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Nalgonda Technique -->
+        <article class="method-card">
+          <div class="method-tag">Precipitation (CSIR-NEERI)</div>
+          <div class="bilingual-grid single-stack" data-view="both">
+            <div class="lang-col col-en">
+              <h4>The Nalgonda Technique</h4>
+              <p>
+                Developed in India by CSIR-NEERI. Measured doses of <strong>alum (fitkari)</strong> and <strong>lime (chuna)</strong> (plus bleaching powder for disinfection) are mixed into water; fluoride binds to particles that settle to the bottom, and the clear top water is filtered.
+              </p>
+              <ul>
+                <li><strong>Pros:</strong> Low-cost, uses locally available chemicals, works at household bucket or village tank scale.</li>
+                <li><strong>Keep in mind:</strong> Requires careful daily dosing based on raw water fluoride and alkalinity, produces settled sludge that must be disposed safely, and is less effective in very salty water.</li>
+              </ul>
+            </div>
+            <div class="lang-col col-hi" lang="hi">
+              <h4>नलगोंडा तकनीक (Nalgonda Technique)</h4>
+              <p>
+                भारत के CSIR-NEERI द्वारा विकसित विधि। इसमें कच्चे पानी में नापकर <strong>फिटकरी (Alum)</strong> और <strong>चूना (Lime)</strong> (तथा कीटाणुनाशन हेतु ब्लीचिंग पाउडर) मिलाकर हिलाया जाता है; फ्लोराइड तली में बैठ जाता है और ऊपर का साफ पानी छान लिया जाता है।
+              </p>
+              <ul>
+                <li><strong>फायदा:</strong> कम खर्चीली, स्थानीय रसायनों से घरेलू बाल्टी या गाँव के टैंक स्तर पर संभव।</li>
+                <li><strong>ध्यान दें:</strong> रसायनों की सही मात्रा प्रतिदिन नापकर डालनी होती है, नीचे जमी गाद का सुरक्षित निपटान ज़रूरी है, और बहुत अधिक खारे पानी में असर कम होता है।</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Health & Reliable Sources -->
+      <div class="citations-box">
+        <h4>
+          <span class="t-en">Reliable Public Health &amp; Official Sources</span>
+          <span class="t-hi" lang="hi">विश्वसनीय जन-स्वास्थ्य एवं आधिकारिक स्रोत</span>
+        </h4>
+        <ul class="citations-list">
+          <li>
+            <strong>Bureau of Indian Standards (BIS) IS 10500:2012</strong> — Drinking Water Specification: Acceptable limit for Fluoride = <code>1.0 mg/L</code>; Permissible limit in the absence of an alternate source = <code>1.5 mg/L</code>.
+          </li>
+          <li>
+            <strong>World Health Organization (WHO)</strong> —
+            <a href="https://www.who.int/publications/i/item/9789240045064" target="_blank" rel="noopener noreferrer">Guidelines for Drinking-water Quality</a>,
+            <a href="https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/chemical-hazards-in-drinking-water/fluoride" target="_blank" rel="noopener noreferrer">Chemical Hazards: Fluoride</a>, and
+            <a href="https://www.who.int/publications/i/item/9241563192" target="_blank" rel="noopener noreferrer">Fluoride in Drinking-water (Fawell et al., 2006)</a> (defluoridation technologies &amp; health guidance).
+          </li>
+          <li>
+            <strong>CSIR-NEERI</strong> — <a href="https://www.neeri.res.in/" target="_blank" rel="noopener noreferrer">National Environmental Engineering Research Institute</a> (developer of the Nalgonda technique for defluoridation).
+          </li>
+          <li>
+            <strong>Ministry of Jal Shakti, Government of India</strong> —
+            <a href="https://ejalshakti.gov.in/WQMIS/Main/location_lab" target="_blank" rel="noopener noreferrer">Locate Government Water Testing Labs (JJM-WQMIS)</a>,
+            <a href="https://ejalshakti.gov.in/WQMIS/Report/Contaminantwise" target="_blank" rel="noopener noreferrer">JJM-WQMIS Contaminant-wise Reports</a>, and
+            <a href="https://cgwb.gov.in/en/ground-water-quality" target="_blank" rel="noopener noreferrer">CGWB Ground Water Quality Data</a>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Full Disclaimer Footer Box -->
+    <section class="disclaimer-full" aria-label="Full disclaimer and methodology">
+      <h3>
+        <span class="t-en">Disclaimer &amp; Data Limitations</span>
+        <span class="t-hi" lang="hi">अस्वीकरण और डेटा की सीमाएँ</span>
+      </h3>
+      <p class="t-en">
+        This open-source map displays fluoride measurements from official public Government of India records—the Central Ground Water Board (CGWB, 2019–2024) and the Jal Jeevan Mission Water Quality Management Information System (JJM-WQMIS, FY 2024–2026)—with each record's exact sample date and source link shown. Because groundwater and piped supply quality change over time, older readings may no longer reflect current tap water in your village. Coordinates for JJM-WQMIS entries are geocoded from OpenStreetMap and marked <em>"approximate location"</em>. This tool is for public information only and does not replace professional water testing or medical advice. Always verify your own water at an accredited government laboratory.
+      </p>
+      <p class="t-hi" lang="hi">
+        यह ओपन-सोर्स मानचित्र भारत सरकार के आधिकारिक सार्वजनिक आँकड़ों—केंद्रीय भूजल बोर्ड (CGWB, 2019–2024) और जल जीवन मिशन जल गुणवत्ता प्रबंधन सूचना प्रणाली (JJM-WQMIS, 2024–2026)—के फ्लोराइड परीक्षण परिणाम दिखाता है, जिसमें हर रिकॉर्ड की जाँच तारीख और आधिकारिक लिंक दिया गया है। भूजल और पाइपलाइन आपूर्ति की गुणवत्ता समय के साथ बदल सकती है, इसलिए पुराने आँकड़े आपके वर्तमान पेयजल की सही स्थिति न दर्शाएँ। JJM-WQMIS के निर्देशांक OpenStreetMap से लिए गए हैं और <em>"अनुमानित स्थान (approximate location)"</em> के रूप में चिह्नित हैं। यह वेबसाइट केवल जन-जागरूकता के लिए है; कृपया अपने पानी की जाँच सरकारी प्रयोगशाला में अवश्य करवाएँ।
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>fluoride-map-rajasthan</strong> &middot; Open-source civic water-quality pilot (MIT License for code; official data remains under respective Government of India terms).
+      </div>
+      <div class="footer-links">
+        <a href="data/jalore_fluoride.csv" download>Cleaned CSV</a>
+        <a href="DATA_NOTES.md">Data Notes</a>
+        <a href="https://github.com/dineshjingar2001/fluoride-map-rajasthan" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
